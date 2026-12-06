@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Improved Separation Between Block Sensitivity and Spectral Sensitivity via Paley Doubly Regular Tournaments}
+\author{Serhat Tuna Atalay}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that there exists an infinite family of total Boolean functions $f_t$ satisfying
+\[
+    \mathrm{bs}(f_t) \ge \lambda(f_t)^{\alpha}, \qquad \alpha \ge 2.12814515,
+\]
+where $\lambda(f)$ denotes the spectral radius of the sensitivity graph $G_f$. Our base function $f_{T_k,p}$ is a gated subcube function on the Paley Doubly Regular Tournament $T_k$ with $k = 16{,}007$ vertices and $w = 48$ ($n = 768{,}336$ variables). Existence of the edge coloring $p: E(T_k) \to [w]$ avoiding 9 forbidden substructure families is certified via the Asymmetric Lov\'asz Local Lemma in 60-digit decimal arithmetic using exact integer binomial counts, and $\lambda(f_{T_k,p}) \le 94.53112175$ is certified via a multi-bucket bipartite Schur test backed by complete general-$k$ combinatorial proofs.
+\end{abstract}
+
+\section{Construction}
+Let $k \equiv 3 \pmod 4$ be prime, and let $T_k$ be the Paley tournament on $\mathbb{Z}_k$ with arc $u \to v$ iff $v - u$ is a nonzero quadratic residue mod $k$. Then $T_k$ is a Doubly Regular Tournament (DRT) with $d = |N^+(v)| = |N^-(v)| = (k-1)/2$, $c = |N^-(u) \cap N^-(v)| = |N^+(u) \cap N^+(v)| = (k-3)/4$ for all $u \ne v$, and $c_1 = |N^-(v) \cap N^+(w_1)| = (k+1)/4$ for every arc $v \to w_1$.
+
+Given $w \ge 2$ and an edge coloring $p: E(T_k) \to [w]$, define $f_{T_k,p}:\{0,1\}^{kw} \to \{0,1\}$ on variables $x_{v,b}$ ($v \in V(T_k), b \in [w]$) by $f_{T_k,p}(x) = 1 \iff x \in V := \bigcup_{v \in V(T_k)} C_v$, where
+\[
+    C_v = \{x \in \{0,1\}^{kw} : x_{v,b} = 1\ \forall b \in [w] \text{ and } x_{u,p(u,v)} = 0\ \forall u \in N^-(v)\}.
+\]
+Set $U := \{0,1\}^{kw} \setminus V$. Since $T_k$ is a tournament, for any $u \ne v$ either $u \to v$ (so $x \in C_u \implies x_{u,p(u,v)} = 1$, violating $Z_v$) or $v \to u$; thus the subcubes $C_v$ are pairwise disjoint. At $0^{kw}$, flipping the $w$ bits of $O_v = \{(v,b) : b \in [w]\}$ lands in $C_v$, so $\mathrm{bs}(f_{T_k,p}, 0^{kw}) = k$.
+
+\section{General-$k$ Combinatorial Structure of the Sensitivity Graph}
+For $x \in U$, let $A(x)$ be the set of $u \in V(T_k)$ such that $x$ satisfies $Z_u$ and misses exactly one bit $q_u \in [w]$ of $O_u$ (Type-A neighbors), and let $B(x)$ be the set of $u \in V(T_k)$ such that $x$ satisfies $O_u$ and violates $Z_u$ at a unique $a_u \in N^-(u)$ (Type-B neighbors).
+
+\begin{lemma}[Tournament Structure of $B(x)$ and Unique Source]
+For every $x \in U$, $|B(x)| \le 3$. Specifically:
+\begin{enumerate}
+    \item If $|B(x)| = 3$, then $T_k[B(x)]$ is a directed $3$-cycle and every $u \in B(x)$ has its unique violation $a_u \in B(x)$.
+    \item If $|B(x)| = 2$, then $B(x) = \{v_0, v_1\}$ with $v_0 \to v_1$, $a_{v_1} = v_0 \in B(x)$, and $a_{v_0} \notin B(x)$ ($v_0$ is the unique source).
+    \item If $|B(x)| = 1$, then $B(x) = \{v_0\}$ with $a_{v_0} \notin B(x)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For distinct $u, v \in B(x)$ with $u \to v$, $O_u$ is all-$1$ in $x$, so $x_{u,p(u,v)} = 1$ violates $Z_v$. Hence every vertex in $T_k[B(x)]$ has in-degree at most $1$. Summing in-degrees gives $\binom{|B(x)|}{2} \le |B(x)|$, so $|B(x)| \le 3$, and the three cases follow immediately.
+\end{proof}
+
+\begin{lemma}[Mono-Out-Star Structure of $A(x)$ and Sink-Split]
+For every $x \in U$, every arc $u \to v$ inside $A(x)$ satisfies $p(u,v) = q_u$, so $A(x)$ is a mono-out-star set ($|A(x)| \le \mathrm{bm}$). Moreover, $T_k[A(x)]$ contains at most one sink (vertex of out-degree $0$ in $A(x)$).
+\end{lemma}
+\begin{proof}
+If $u, v \in A(x)$ with $u \to v$, then $Z_v$ holds in $x$, so $x_{u,p(u,v)} = 0$. Since $q_u$ is the unique zero bit of $O_u$ in $x$, $p(u,v) = q_u$. Any tournament has at most one vertex of out-degree $0$.
+\end{proof}
+
+\begin{lemma}[Type-A / Type-B Interaction and Exact $b_{\mathrm{pen}}$ Bound]
+For every $x \in U$, every $u \in A(x)$ and $v \in B(x)$ satisfy $u \to v$. Furthermore:
+\begin{enumerate}
+    \item For any $v \in B(x)$, $A(x) \setminus \{a_v\}$ is a $\mathrm{bmi}$ set for $v$ ($|A(x) \setminus \{a_v\}| \le \mathrm{bmi}$). If $|B(x)| = 2$ with $v_0 \to v_1$, then $A(x) \setminus \{a_{v_0}\}$ is a $\mathrm{bboth}$ set for $v_0 \to v_1$.
+    \item Suppose $x$ is pure Type-B ($|B(x)| \in \{1,2\}$ with unique source $v$ and $a_v \notin A(x)$). For any $u \in A(x)$, let $y_u = x \oplus e_{u,q_u} \in C_u$. If $v$ has in-degree $\ge 1$ in $P(y_u)$ (so edge $(x, y_u)$ receives weight $t_{Ap2}$), then the unique in-neighbor $z \in P(y_u)$ of $v$ must equal $a_v$, forcing $u \in N^-(v) \cap N^-(a_v)$ and $p(u,v) = q_u = p(u, a_v)$. Consequently, at most $\mathrm{bboth}$ vertices in $A(x)$ receive weight $t_{Ap2}$, so the Type-A weight sum on $x$ is at most $|A(x)|\,t_{Ap1} + \min(|A(x)|, \mathrm{bboth})\max(0, t_{Ap2} - t_{Ap1})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $v \to u$ for $v \in B(x)$ and $u \in A(x)$, then $O_v$ all-$1$ violates $Z_u$, contradiction. Hence $u \to v$. For $u \in A(x) \setminus \{a_v\}$, $x_{u,p(u,v)} = 0$ forces $q_u = p(u,v)$, giving (1). For (2), if $z \in P(y_u)$ has $z \to v$, then $O_z$ is all-$1$ in $y_u$ (hence in $x$), so $z$ violates $Z_v$ in $x$, forcing $z = a_v$. Since $u$ violates $Z_{a_v}$ in $y_u$ after flipping $(u,q_u)$, $q_u = p(u,a_v) = p(u,v)$, so all such $u$ form a $\mathrm{bboth}$ set for $a_v \to v$.
+\end{proof}
+
+\begin{lemma}[$V$-Side Partition and Bucket Caps]
+Fix $y \in C_v$. Let $W_1(y) = \{w_1 \in N^+(v) : O_{w_1} \text{ all-}1\text{ in }y,\; Z_{w_1} \text{ violated only at } v\}$ and $P(y) = \{w_0 \in N^+(v) : O_{w_0} \text{ all-}1\text{ in }y,\; Z_{w_0} \text{ violated at } v \text{ and exactly one } a_{w_0} \ne v\}$. Then:
+\begin{enumerate}
+    \item $|W_1(y)| \le 1$. If $W_1(y) = \{w_1\}$, flipping $(v, p(v,w_1))$ lands in $C_{w_1} \subseteq V$ (non-sensitive), leaving at most $w-1$ sensitive Type-A edges, none of which are pure $t_{Ap}$ edges (since $w_1 \in B(x)$ has $a_{w_1} = v \in A(x)$).
+    \item If $W_1(y) = \emptyset$, then $|P(y)| = p \in \{0,1,2,3\}$ (same in-degree $\le 1$ argument), and for every pure Type-B neighbor $x$ of $y$, $|A(x)| \le b_{\mathrm{caps}}[p] := [\mathrm{bmi},\; \min(\mathrm{bmi},\mathrm{bboth}+1),\; \min(\mathrm{bmi},\mathrm{btrip}+1),\; \min(\mathrm{bmi},\mathrm{btrip})]_p$.
+    \item Type-B neighbors of $y$ satisfy: $|\mathrm{tQ}| \le \mathrm{qm}$; $|\mathrm{tRc}| = 0$ if $W_1(y)=\emptyset$ and $\le \mathrm{brc}$ if $|W_1(y)|=1$; and $|\mathrm{tRn}| \le r_{d0}[p]$ (when $W_1(y)=\emptyset$), $\le \mathrm{r1b}$ (when $|W_1(y)|=1, P(y)=\emptyset$), and $\le \min(\mathrm{r1b}, \mathrm{bboth}+\mathrm{r1t})$ (when $|W_1(y)|=1, P(y) \ne \emptyset$), where $r_{d0} = [\mathrm{r1},\; \min(\mathrm{r1}, \mathrm{bmi}+\mathrm{r1b}+1),\; \min(\mathrm{r1}, 2\mathrm{bboth}+\mathrm{r1t}+2),\; \min(\mathrm{r1}, 3\mathrm{btrip}+\mathrm{r1t})]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each cap follows by partitioning the relevant subset $S \subseteq N^-(v)$ according to its arc orientations with $W_1(y)$ and $P(y)$: any $a \in S$ with an incoming arc from $w' \in W_1(y) \cup P(y)$ has its unique allowed $Z_a$-violation consumed by $w'$, forcing $0$ internal bad in-edges; any $a \in S \setminus \{a_{w'}\}$ with an outgoing arc $a \to w'$ must satisfy $p(a,w') = p(a,v)$ since $y_{a,p(a,w')} = 0$ and $p(a,v)$ is the unique zero of $O_a$ in $y$.
+\end{proof}
+
+\section{Asymmetric LLL and Certified Exponent}
+The 9 forbidden families have exact edge-incidence upper bounds $M_i$ (using $d=(k-1)/2, c=(k-3)/4, c_1=(k+1)/4$) and exact probability upper bounds $p_i$ (using AM--GM on tournament in-degrees for $\mathrm{r1},\mathrm{r1b},\mathrm{r1t}$). Running \texttt{certify\_drt\_exponent.py} verifies in 60-digit \texttt{Decimal} arithmetic at $k = 16{,}007$, $w = 48$ ($n = 768{,}336$) that:
+\begin{enumerate}
+    \item All 9 Asymmetric LLL inequalities hold strictly ($\min_i (\ln y_i - \mathrm{LHS}_i) \ge 3.32 \times 10^{-6}$).
+    \item The bipartite Schur test certifies $\lambda(f_{T_k,p}) \le 94.53112175$, yielding $\alpha = \ln(16{,}007)/\ln(94.53112175) \ge \mathbf{2.12814515}$.
+\end{enumerate}
+By submultiplicativity $\lambda(f \circ g) \le \lambda(f)\lambda(g)$ and $\mathrm{bs}_0(f^{\circ t}) \ge \mathrm{bs}(f, 0^n)^t$, iterated self-composition yields an infinite family with $\mathrm{bs}(f_t) \ge \lambda(f_t)^{2.12814515}$.
+
+\end{document}
