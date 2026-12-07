@@ -1,6 +1,8 @@
 # Block Sensitivity vs. Spectral Sensitivity ($\lambda$) via Paley Doubly Regular Tournaments
 
-Zero-dependency, 60-digit `Decimal` certified proof of an improved asymptotic separation between block sensitivity $\mathrm{bs}(f)$ and the spectral sensitivity $\lambda(f)$ (the largest eigenvalue of the sensitivity graph $G_f$, introduced in Huang's 2019 proof of the Sensitivity Theorem):
+> **Note (Superseded):** The exponent `2.12814515` certified in this repository is **not** the current best known lower bound. As kindly pointed out by Prof. Alexander Meiburg, stronger exponents have already been formally verified in Lean 4 on Prove2Me — `2.1308255794` (*Six shared defect tolerances*) and `2.144` (*Block sensitivity versus sensitivity*, tracked on the Query Complexity Zoo). This repository is preserved as an independent Paley DRT / Asymmetric LLL verification artifact.
+
+Zero-dependency, 60-digit `Decimal` certified proof of an asymptotic separation between block sensitivity $\mathrm{bs}(f)$ and the spectral sensitivity $\lambda(f)$ (the largest eigenvalue of the sensitivity graph $G_f$, introduced in Huang's 2019 proof of the Sensitivity Theorem):
 
 ## Main Theorem
 
@@ -10,7 +12,9 @@ $$\mathrm{bs}(f_t) \ge \lambda(f_t)^{\alpha}, \qquad \alpha \ge \mathbf{2.128145
 | Construction | Variables $n$ | $\mathrm{bs}(f, 0^n)$ | Certified $\lambda(f)$ | Asymptotic Exponent $\alpha_\lambda$ |
 |---|---:|---:|---:|---:|
 | Meiburg (2026, Lean 4) | $2{,}017{,}584$ | — | — | $\approx 2.127$ |
-| **This work (Paley DRT $k=16{,}007, w=48$)** | **$768{,}336$** | **$16{,}007$** | **$\le 94.531122$** | **$\ge 2.12814515$** |
+| This work (Paley DRT $k=16{,}007, w=48$) | $768{,}336$ | $16{,}007$ | $\le 94.531122$ | $\ge 2.12814515$ |
+| Prove2Me — *Six shared defect tolerances* (Lean 4) | — | — | — | $\ge 2.1308255794$ |
+| **Prove2Me — *Block sensitivity vs. sensitivity* (Lean 4)** | — | — | — | **$\ge 2.144$** |
 
 ## Proof Architecture
 

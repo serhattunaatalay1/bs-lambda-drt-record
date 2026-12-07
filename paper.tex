@@ -7,7 +7,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 
-\title{Improved Separation Between Block Sensitivity and Spectral Sensitivity via Paley Doubly Regular Tournaments}
+\title{A Paley Doubly Regular Tournament Separation Between Block Sensitivity and Spectral Sensitivity}
 \author{Serhat Tuna Atalay}
 \date{December 2026}
 
@@ -20,6 +20,8 @@ We prove that there exists an infinite family of total Boolean functions $f_t$ s
     \mathrm{bs}(f_t) \ge \lambda(f_t)^{\alpha}, \qquad \alpha \ge 2.12814515,
 \]
 where $\lambda(f)$ denotes the spectral radius of the sensitivity graph $G_f$. Our base function $f_{T_k,p}$ is a gated subcube function on the Paley Doubly Regular Tournament $T_k$ with $k = 16{,}007$ vertices and $w = 48$ ($n = 768{,}336$ variables). Existence of the edge coloring $p: E(T_k) \to [w]$ avoiding 9 forbidden substructure families is certified via the Asymmetric Lov\'asz Local Lemma in 60-digit decimal arithmetic using exact integer binomial counts, and $\lambda(f_{T_k,p}) \le 94.53112175$ is certified via a multi-bucket bipartite Schur test backed by complete general-$k$ combinatorial proofs.
+
+\medskip\noindent\emph{Note on prior records:} This exponent ($\ge 2.12814515$) is superseded by stronger Lean~4--verified separations on Prove2Me ($2.1308255794$ and $2.144$, tracked on the Query Complexity Zoo). This note is kept as an independent Paley DRT / Asymmetric LLL verification artifact.
 \end{abstract}
 
 \section{Construction}
